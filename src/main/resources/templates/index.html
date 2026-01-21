@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>To-Do List</title>
+
+        <style>
+            input {
+                margin-bottom: 5px;
+            }
+        </style>
+    </head>
+
+    <body style="font-size: 18px;">
+        <form th:method="POST" th:action="@{save}"> 
+            <label for="email">Введите  E-mail: </label>
+            <input type="email" id="email" name="email" style="margin-left: 4px;" required>
+            <br>
+
+            <label for="password">Введите пароль: </label>
+            <input type="password" id="password" name="password" required>
+            <br>
+
+            <button type="submit">Отправить данные</button>
+        </form>
+    </body>
+
+    <div th:if="${lengthPassword}">
+        <a th:text="${lengthPassword}"></a>
+    </div>
+</html>
